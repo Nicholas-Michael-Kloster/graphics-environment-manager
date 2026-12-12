@@ -1,5 +1,7 @@
 # Graphics Environment Manager
 
+![](https://komarev.com/ghpvc/?username=Ablation-Tool&color=grey)
+
 The standalone home of the canonical **Ablation native workbench**, reusable as a graphical environment for **your project + your AI agent**.
 
 ## Zoe One: shared full autonomy
