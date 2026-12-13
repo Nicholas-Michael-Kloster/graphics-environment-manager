@@ -12,7 +12,7 @@ def main(argv=None):
     arguments = list(sys.argv[1:] if argv is None else argv) or ["run"]
     workspace = ROOT.parent
     bundled = workspace.name == "components" and (workspace.parent / "guiai-lab").is_dir()
-    default_zoe = workspace.parent if bundled else workspace / "zoe"
+    default_zoe = workspace.parent if bundled else (workspace / "Zoe" if (workspace / "Zoe").is_dir() else workspace / "zoe")
     zoe_root = Path(os.environ.get("ZOE_ROOT", default_zoe)).expanduser().resolve()
     engine_root = Path(os.environ.get("ZOE_AUTONOMY_ROOT", workspace / "Zoe-Autonomy")).expanduser().resolve()
     source = engine_root / "src"

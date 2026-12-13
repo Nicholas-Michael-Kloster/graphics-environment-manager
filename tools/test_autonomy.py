@@ -20,7 +20,9 @@ class AutonomyCase(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "profile.json"
             bundled = WORKSPACE.name == "components" and (WORKSPACE.parent / "guiai-lab").is_dir()
-            zoe_root = WORKSPACE.parent if bundled else WORKSPACE / "zoe"
+            zoe_root = WORKSPACE.parent if bundled else (WORKSPACE / "Zoe" if (WORKSPACE / "Zoe").is_dir() else WORKSPACE / "zoe")
+            if not (zoe_root / "guiai-lab").is_dir() or not (WORKSPACE / "Zoe-Autonomy" / "src" / "zoe_autonomy" / "cli.py").is_file():
+                self.skipTest("sibling Zoe and Zoe-Autonomy checkouts unavailable")
             environment = {"ZOE_ROOT": str(zoe_root), "ZOE_AUTONOMY_ROOT": str(WORKSPACE / "Zoe-Autonomy")}
             with mock.patch.dict(os.environ, environment), contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(main(["autonomy", "run", "--output", str(output)]), 0)

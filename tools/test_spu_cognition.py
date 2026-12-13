@@ -19,6 +19,10 @@ class SPUExecutionCase(unittest.TestCase):
             local_store_address(512, 0)
 
     def test_decode_timing_and_execution_path(self):
+        try:
+            import modules.spu_disassembler  # noqa: F401
+        except ImportError:
+            self.skipTest("Ablation modules.spu_disassembler not on PYTHONPATH")
         field = SPUExecutionField.from_words([
             (0x3050, 0x4206D803),
             (0x3054, 0x34000000),
