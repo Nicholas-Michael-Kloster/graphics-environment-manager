@@ -149,6 +149,8 @@ def export_run(scene, path, trajectory=(), overwrite=False):
     except FileExistsError as error:
         raise FileExistsError(f"run directory is already being written: {path}") from error
     try:
+        if not overwrite and any(item.name != ".export.lock" for item in path.iterdir()):
+            raise FileExistsError(f"run directory is not empty: {path}")
         for name, data in artifacts.items():
             _atomic_write(path / name, data)
     finally:
