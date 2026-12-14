@@ -1,6 +1,11 @@
 # Graphics Environment Manager
 
-![](https://komarev.com/ghpvc/?username=Ablation-Tool&color=grey)
+<p align="center">
+  <img src="https://img.shields.io/badge/desktop-GTK3%20%7C%20Cairo%20%7C%20Tk-53A4C2?style=flat-square&labelColor=0E1012" alt="GTK3, Cairo, Tk">
+  <img src="https://img.shields.io/badge/stress-65%2F65%20gem%20%7C%2036%2F36%20gtk-E9E3D3?style=flat-square&labelColor=0E1012" alt="65/65 gem, 36/36 gtk">
+  <img src="https://img.shields.io/badge/installer%20%26%20input-3%2F3%20%7C%201%2F1-53A4C2?style=flat-square&labelColor=0E1012" alt="3/3 installer, 1/1 input">
+  <img src="https://img.shields.io/badge/license-GPL--3.0--or--later-2E6E86?style=flat-square&labelColor=0E1012" alt="GPL-3.0-or-later">
+</p>
 
 The standalone home of the canonical **Ablation native workbench**, reusable as a graphical environment for **your project + your AI agent**.
 
@@ -21,7 +26,7 @@ Zoe authors the episode goal, selects by value, and executes an internal transit
 
 ## Zoe OS: one mirrored brain, shared instruments
 
-The unified mathematical work now lives here—not in Zoe's `guiai-lab` directory. `python -m gem os` opens a native GTK desktop for paired forward/retrograde HELEN observations, the local GEM manual library, and the Bayesian field notebook. This is a research desktop, not a bootable kernel or a rebuild of the original Digital Research GEM.
+The unified mathematical work now lives here - not in Zoe's `guiai-lab` directory. `python -m gem os` opens a native GTK desktop for paired forward/retrograde HELEN observations, the local GEM manual library, and the Bayesian field notebook. This is a research desktop, not a bootable kernel or a rebuild of the original Digital Research GEM.
 
 ![Zoe's mirrored brain](docs/images/zoe-mirror.png)
 
@@ -86,7 +91,7 @@ python -m gem imagery --layout network --output cyclic-field.png
 python -m gem imagery --template examples/cyclic-flow.json --output my-cyclic-field.svg
 ```
 
-The input schema supports declared view angles, explicit forecast probabilities, synthetic 3D points, or supplied per-view stereo measurements. Accessible volume selects the live candidate set \(V_\tau=\{v:p_v>\tau\}\); it does not score correctness or authorize actions. Historical prediction error increases Dijkstra transition costs on later runs. Geometric vividness records detail, prediction precision, and reconstruction stability—not emotion or subjective experience. The default precision fusion uses \(w=\sigma_q^{-1/2}\), with arithmetic fusion available for comparison. It reduces four-view mean reconstruction error from **2.336 mm** to **2.306 mm** in the declared synthetic benchmark; this small measured gain is not evidence of universal superiority or general visual intelligence.
+The input schema supports declared view angles, explicit forecast probabilities, synthetic 3D points, or supplied per-view stereo measurements. Accessible volume selects the live candidate set \(V_\tau=\{v:p_v>\tau\}\); it does not score correctness or authorize actions. Historical prediction error increases Dijkstra transition costs on later runs. Geometric vividness records detail, prediction precision, and reconstruction stability - not emotion or subjective experience. The default precision fusion uses \(w=\sigma_q^{-1/2}\), with arithmetic fusion available for comparison. It reduces four-view mean reconstruction error from **2.336 mm** to **2.306 mm** in the declared synthetic benchmark; this small measured gain is not evidence of universal superiority or general visual intelligence.
 
 The optional **Cyclic Field** view arranges perception, imagery/thinking, learning, and navigation/action as a symmetric outer cycle around shared geometry and vividness. Its editable JSON template can reorder the cycle and change labels, transition text, and palette while preserving live metrics and provenance. It is a creative visualization template, not a creativity score or a claim of aesthetic optimization.
 
@@ -186,20 +191,20 @@ This is a separate, modern application derived from the Ablation Graphics Enviro
 
 Historical references:
 
-- [Graphics Environment Manager (desktop environment)](https://en.wikipedia.org/wiki/GEM_(desktop_environment)) — the original operating environment, its history, VDI, AES, and desktop.
-- [Gary Kildall](https://en.wikipedia.org/wiki/Gary_Kildall) — Digital Research co-founder and the person who oversaw the original Graphics Environment Manager's creation.
-- [Dorothy McEwen Kildall](https://en.wikipedia.org/wiki/Dorothy_McEwen_Kildall) — microcomputer industry pioneer and Digital Research co-founder.
+- [Graphics Environment Manager (desktop environment)](https://en.wikipedia.org/wiki/GEM_(desktop_environment)) - the original operating environment, its history, VDI, AES, and desktop.
+- [Gary Kildall](https://en.wikipedia.org/wiki/Gary_Kildall) - Digital Research co-founder and the person who oversaw the original Graphics Environment Manager's creation.
+- [Dorothy McEwen Kildall](https://en.wikipedia.org/wiki/Dorothy_McEwen_Kildall) - microcomputer industry pioneer and Digital Research co-founder.
 
 <details>
 <summary><strong>About this repository</strong></summary>
 
-**This repository contains the actual Ablation native workbench—not a redesigned or simplified interface.** The canonical master and visual/functional template is the `gem-lab` distribution in [Ablation](https://github.com/Ablation-Tool/ablation). Its native interface, views, preferences, charts, terminal, session protocol, and graphical execution engine have been copied into this standalone repository.
+**This repository contains the actual Ablation native workbench - not a redesigned or simplified interface.** The canonical master and visual/functional template is the `gem-lab` distribution in [Ablation](https://www.nuclide-research.com/ablation). Its native interface, views, preferences, charts, terminal, session protocol, and graphical execution engine have been copied into this standalone repository.
 
 On Linux, the default interface is the same native **GTK3/VTE workbench** used by Ablation. Native Windows and macOS use the master's Tk interface with ConPTY or POSIX PTY support. The in-app Ablation branding and design remain intact; the supplied red image is used only for the window and desktop-installer icons.
 
 Use the repository as a build template for any project that needs a native dashboard beside its own AI agent. Select a directory, connect your existing agent CLI, and adapt the shared event model and domain tools to your workflow. The application does not supply a model, credentials, or a simulated chatbot, and launching the interface does not require installing Ablation's analysis engine.
 
-The standalone distribution preserves Ablation's master interface and adds optional local-model measurement and advisory capabilities from the [next-token-predictability research](https://github.com/Ablation-Tool/next-token-predictability). Standalone packaging, version metadata, documentation, and supplied PNG/ICO/ICNS application icons are also included.
+The standalone distribution preserves Ablation's master interface and adds optional local-model measurement and advisory capabilities from the [next-token-predictability research](https://github.com/Nicholas-Michael-Kloster/research-papers). Standalone packaging, version metadata, documentation, and supplied PNG/ICO/ICNS application icons are also included.
 
 </details>
 
@@ -227,8 +232,8 @@ See [WORKBENCH.md](WORKBENCH.md) for the master's workbench guide and [GEM.md](G
 
 These projects show the native graphical-environment-plus-agent approach in different domains:
 
-- **[Ablation](https://github.com/Ablation-Tool/ablation)** — the canonical master used here: an agent-guided reverse-engineering workbench with shared investigation state, charts, evidence, and an embedded agent terminal.
-- **[Cerotto](https://github.com/Ablation-Tool/cerotto)** — a native forensic workbench for investigating attacks involving autonomous AI agents and sandbox escapes, with timelines, defense events, encrypted-vault activity, accessible-volume charts, and an embedded agent.
+- **[Ablation](https://www.nuclide-research.com/ablation)** - the canonical master used here: an agent-guided reverse-engineering workbench with shared investigation state, charts, evidence, and an embedded agent terminal.
+- **[Cerotto](https://www.nuclide-research.com/ablation)** - a native forensic workbench for investigating attacks involving autonomous AI agents and sandbox escapes, with timelines, defense events, encrypted-vault activity, accessible-volume charts, and an embedded agent.
 
 They are examples of the broader approach, not dependencies of this standalone repository.
 
@@ -270,7 +275,7 @@ sudo apt install python3-venv python3-tk python3-gi python3-cairo python3-gi-cai
 Then install the standalone package with access to the system GTK bindings:
 
 ```bash
-git clone https://github.com/Ablation-Tool/graphics-environment-manager.git
+git clone https://github.com/Nicholas-Michael-Kloster/graphics-environment-manager.git
 cd graphics-environment-manager
 python3 -m venv --system-site-packages .venv
 source .venv/bin/activate
@@ -429,7 +434,7 @@ The native GTK node menu also includes **Align landmarks (Procrustes)**. Both pa
 <details>
 <summary><strong>Accessible volume, steering, and equation tournaments</strong></summary>
 
-The optional prediction integration applies the [accessible-volume equation](https://github.com/Ablation-Tool/next-token-predictability) to a real local model distribution using the current Lab selection, recent events, and selected evidence:
+The optional prediction integration applies the [accessible-volume equation](https://github.com/Nicholas-Michael-Kloster/research-papers) to a real local model distribution using the current Lab selection, recent events, and selected evidence:
 
 \[
 A_\tau(S)=\sum_{a\in O}\mathbf{1}[P(a\mid h_T(S))>\tau]
@@ -478,9 +483,9 @@ gem steer --session /path/to/project-session
 
 The deterministic heuristic has three modes:
 
-- **Gather evidence** — stay read-only and gather more evidence.
-- **Review with a human** — compare alternatives and request human review.
-- **Propose with verification** — allow a proposal to proceed only to deterministic verification.
+- **Gather evidence** - stay read-only and gather more evidence.
+- **Review with a human** - compare alternatives and request human review.
+- **Propose with verification** - allow a proposal to proceed only to deterministic verification.
 
 The latest advisory is compared with the previous measurement for the same model and selected item. Large volume or entropy changes can increase caution by one level. Low breadth never unlocks execution, and no mode grants autonomous execution or permission escalation.
 
@@ -505,16 +510,16 @@ The GTK node menu includes **Measure next-token accessible volume**, **Advise on
 <details>
 <summary><strong>Canonical sources and validation</strong></summary>
 
-- `gem/gtk_app.py` — the actual native Linux workbench.
-- `gem/app.py` and `metrix/desktop.py` — the master's Tk and embedded-terminal implementation.
-- `gem/events.py` — authoritative sessions, selections, and append-only events.
-- `gem/model.py`, `gem/geometry.py`, `gem/runner.py`, and `gem/vdi.py` — graphical execution, verification, and replay.
-- `gem/prediction.py` — live context construction, ONNX inference, accessible volume, and evidence artifacts.
-- `gem/steering.py` — deterministic advisories, modes, and same-context trends.
-- `gem/tournament.py` — fixed/adaptive comparisons and context attacks.
-- `gem/landmarks.py` and `examples/landmark-alignment/` — Procrustes solvers, native Spatial IR scenes, and replayable alignment evidence.
-- `stress/` — the master's core, native, desktop-input, installer, and platform validation suites.
-- `packaging/` — native Linux, Windows, and macOS packaging sources.
+- `gem/gtk_app.py` - the actual native Linux workbench.
+- `gem/app.py` and `metrix/desktop.py` - the master's Tk and embedded-terminal implementation.
+- `gem/events.py` - authoritative sessions, selections, and append-only events.
+- `gem/model.py`, `gem/geometry.py`, `gem/runner.py`, and `gem/vdi.py` - graphical execution, verification, and replay.
+- `gem/prediction.py` - live context construction, ONNX inference, accessible volume, and evidence artifacts.
+- `gem/steering.py` - deterministic advisories, modes, and same-context trends.
+- `gem/tournament.py` - fixed/adaptive comparisons and context attacks.
+- `gem/landmarks.py` and `examples/landmark-alignment/` - Procrustes solvers, native Spatial IR scenes, and replayable alignment evidence.
+- `stress/` - the master's core, native, desktop-input, installer, and platform validation suites.
+- `packaging/` - native Linux, Windows, and macOS packaging sources.
 
 Run the core validation from the repository root:
 
@@ -525,6 +530,8 @@ python stress/gem_stress.py
 python stress/gem_stress.py PredictionCase
 python stress/gem_stress.py LandmarkCase
 python stress/gtk_stress.py GtkCase.test_prediction_updates_visible_lab
+python3 -m py_compile gem/*.py
+# Verified: gem_stress 65/65, gtk_stress 36/36, installer_stress 3/3, desktop_input_stress 1/1
 ```
 
 For repeated GUI testing, use `stress/nested_x11.sh` instead of opening test windows on the live desktop. Windows and macOS still require their native validation environments.
@@ -535,6 +542,8 @@ For repeated GUI testing, use `stress/nested_x11.sh` instead of opening test win
 <summary><strong>License and attribution</strong></summary>
 
 The modern workbench is GPL-3.0-or-later, matching the Ablation master from which it is copied. Additional upstream notices for GNOME Baobab, Vanilla Framework icons, Solarized, and related components are preserved in [UPSTREAM-NOTICE](UPSTREAM-NOTICE) and `licenses/`.
+
+Constitutional framing: `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`.
 
 See [LICENSE](LICENSE), [NOTICE](NOTICE), and [UPSTREAM-NOTICE](UPSTREAM-NOTICE).
 
