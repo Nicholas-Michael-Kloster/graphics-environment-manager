@@ -1,10 +1,7 @@
 # Graphics Environment Manager
 
 <p align="center">
-  <img src="https://img.shields.io/badge/desktop-GTK3%20%7C%20Cairo%20%7C%20Tk-53A4C2?style=flat-square&labelColor=0E1012" alt="GTK3, Cairo, Tk">
-  <img src="https://img.shields.io/badge/stress-65%2F65%20gem%20%7C%2036%2F36%20gtk-E9E3D3?style=flat-square&labelColor=0E1012" alt="65/65 gem, 36/36 gtk">
-  <img src="https://img.shields.io/badge/installer%20%26%20input-3%2F3%20%7C%201%2F1-53A4C2?style=flat-square&labelColor=0E1012" alt="3/3 installer, 1/1 input">
-  <img src="https://img.shields.io/badge/license-GPL--3.0--or--later-2E6E86?style=flat-square&labelColor=0E1012" alt="GPL-3.0-or-later">
+  <img src="https://komarev.com/ghpvc/?username=Ablation-Tool&color=grey" alt="Profile views">
 </p>
 
 The standalone home of the canonical **Ablation native workbench**, reusable as a graphical environment for **your project + your AI agent**.
