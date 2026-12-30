@@ -735,7 +735,10 @@ class InvestigationApp:
     def after_refresh(self):
         if getattr(self, "closed", False):
             return
-        self.apply_system_accent()
+        self._accent_tick = getattr(self, "_accent_tick", 0) + 1
+        if self._accent_tick >= 5:
+            self._accent_tick = 0
+            self.apply_system_accent()
         if self.refresh_after_id is not None:
             try:
                 self.root.after_cancel(self.refresh_after_id)

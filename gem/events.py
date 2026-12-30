@@ -70,6 +70,8 @@ class Session:
         self.lock_path = self.root / ".events.lock"
         self.state_lock_path = self.root / ".state.lock"
         self.init_lock_path = self.root / ".init.lock"
+        self._events_cache_sig = None
+        self._events_cache_map = None
         self.events_path.touch(exist_ok=True)
         self.metadata = self._load_metadata()
         if target is not None:
@@ -403,9 +405,23 @@ If begin rejects a stale selection or revision, read state again; do not bypass 
                         stream.write(json.dumps(event, ensure_ascii=False, separators=(",", ":")) + "\n")
                     stream.flush()
                     os.fsync(stream.fileno())
+                try:
+                    st = os.stat(self.events_path)
+                    self._events_cache_sig = (st.st_mtime_ns, st.st_size, st.st_ino)
+                    self._events_cache_map = {k: dict(v) for k, v in latest.items()}
+                except OSError:
+                    self._events_cache_sig = None
+                    self._events_cache_map = None
             return results
 
     def _events_by_id_unlocked(self):
+        try:
+            st = os.stat(self.events_path)
+            sig = (st.st_mtime_ns, st.st_size, st.st_ino)
+        except OSError:
+            sig = None
+        if sig is not None and sig == self._events_cache_sig and self._events_cache_map is not None:
+            return {k: dict(v) for k, v in self._events_cache_map.items()}
         latest = {}
         with self.events_path.open(encoding="utf-8") as stream:
             for number, line in enumerate(stream, 1):
@@ -427,6 +443,9 @@ If begin rejects a stale selection or revision, read state again; do not bypass 
                 current = latest[current]["parent_id"]
                 if current not in latest:
                     raise ValueError(f"event parent does not exist: {current}")
+        if sig is not None:
+            self._events_cache_sig = sig
+            self._events_cache_map = {k: dict(v) for k, v in latest.items()}
         return latest
 
     def events_by_id(self):
