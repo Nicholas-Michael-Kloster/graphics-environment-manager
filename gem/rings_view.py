@@ -141,6 +141,8 @@ class InvestigationRings(Gtk.DrawingArea):
         self.max_depth = MAX_DEPTH
         self.layout = RingLayout((), None, 0, 0, 0)
         self.layout_size = None
+        self._surface_cache = None
+        self._surface_key = None
         self.set_size_request(320, 280)
         self.set_hexpand(True)
         self.set_vexpand(True)
@@ -216,31 +218,49 @@ class InvestigationRings(Gtk.DrawingArea):
             label = self.create_pango_layout("No investigation nodes")
             Gtk.render_layout(style, context, 20, 20, label)
             return False
-        for sector in self.layout.sectors:
-            selected = sector.event["id"] == self.selected_id
-            if sector.depth == 0:
-                context.set_line_width(2.5 if selected else 1)
-                self.set_source(context, "#e95420" if selected else foreground.to_string())
-                context.arc(self.layout.center_x, self.layout.center_y, sector.outer_radius + 1, 0, TAU)
-                context.stroke()
-                continue
-            end = sector.start_angle + sector.angle
-            context.arc(self.layout.center_x, self.layout.center_y, sector.inner_radius, sector.start_angle, end)
-            context.arc_negative(self.layout.center_x, self.layout.center_y, sector.outer_radius, end, sector.start_angle)
-            context.close_path()
-            context.set_source_rgb(*sector_color(sector.start_angle, sector.depth, sector.event["id"] == self.hovered_id))
-            context.fill_preserve()
-            self.set_source(context, "#e95420" if selected else background.to_string())
-            context.set_line_width(2.5 if selected else 1)
-            context.stroke()
-            if sector.continued:
-                self.set_source(context, foreground.to_string())
-                context.set_line_width(3)
-                context.arc(
-                    self.layout.center_x, self.layout.center_y, sector.outer_radius + 4,
-                    sector.start_angle + EDGE_ANGLE, end - EDGE_ANGLE,
-                )
-                context.stroke()
+        alloc_w = max(1, self.get_allocated_width())
+        alloc_h = max(1, self.get_allocated_height())
+        fg_rgba = (foreground.red, foreground.green, foreground.blue, foreground.alpha)
+        bg_rgba = (background.red, background.green, background.blue, background.alpha)
+        cache_key = (alloc_w, alloc_h, id(self.layout), self.selected_id, self.hovered_id, fg_rgba, bg_rgba)
+        if self._surface_key != cache_key or self._surface_cache is None:
+            surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, alloc_w, alloc_h)
+            cr = cairo.Context(surf)
+            sel_rgba = (0xE9 / 255.0, 0x54 / 255.0, 0x20 / 255.0, 1.0)
+            cx = self.layout.center_x
+            cy = self.layout.center_y
+            sel_id = self.selected_id
+            hov_id = self.hovered_id
+            for sector in self.layout.sectors:
+                ev_id = sector.event["id"]
+                selected = ev_id == sel_id
+                if sector.depth == 0:
+                    cr.set_line_width(2.5 if selected else 1)
+                    cr.set_source_rgba(*(sel_rgba if selected else fg_rgba))
+                    cr.arc(cx, cy, sector.outer_radius + 1, 0, TAU)
+                    cr.stroke()
+                    continue
+                end = sector.start_angle + sector.angle
+                cr.arc(cx, cy, sector.inner_radius, sector.start_angle, end)
+                cr.arc_negative(cx, cy, sector.outer_radius, end, sector.start_angle)
+                cr.close_path()
+                cr.set_source_rgb(*sector_color(sector.start_angle, sector.depth, ev_id == hov_id))
+                cr.fill_preserve()
+                cr.set_source_rgba(*(sel_rgba if selected else bg_rgba))
+                cr.set_line_width(2.5 if selected else 1)
+                cr.stroke()
+                if sector.continued:
+                    cr.set_source_rgba(*fg_rgba)
+                    cr.set_line_width(3)
+                    cr.arc(
+                        cx, cy, sector.outer_radius + 4,
+                        sector.start_angle + EDGE_ANGLE, end - EDGE_ANGLE,
+                    )
+                    cr.stroke()
+            self._surface_cache = surf
+            self._surface_key = cache_key
+        context.set_source_surface(self._surface_cache, 0, 0)
+        context.paint()
         root = self.layout.root
         label = self.create_pango_layout(f"{root.weight} nodes")
         label.set_alignment(Pango.Alignment.CENTER)
@@ -257,8 +277,8 @@ class InvestigationRings(Gtk.DrawingArea):
                 font.set_size(9 * Pango.SCALE)
                 label.get_context().set_font_description(font)
             width, height = label.get_pixel_size()
-            if width <= self.get_allocated_width() - 16:
-                Gtk.render_layout(style, context, 8, self.get_allocated_height() - height - 6, label)
+            if width <= alloc_w - 16:
+                Gtk.render_layout(style, context, 8, alloc_h - height - 6, label)
         return False
 
     @staticmethod

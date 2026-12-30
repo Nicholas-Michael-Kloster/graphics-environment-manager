@@ -20,8 +20,21 @@ NAMED_COLORS = {
 }
 
 
+_HEX_RGB_CACHE: dict[str, tuple[float, float, float]] = {}
+
+
 def color(value):
     return NAMED_COLORS.get(value, value)
+
+
+def _rgb_tuple(value: str) -> tuple[float, float, float]:
+    cached = _HEX_RGB_CACHE.get(value)
+    if cached is not None:
+        return cached
+    rgb = color(value).lstrip("#")
+    out = (int(rgb[0:2], 16) / 255.0, int(rgb[2:4], 16) / 255.0, int(rgb[4:6], 16) / 255.0)
+    _HEX_RGB_CACHE[value] = out
+    return out
 
 
 def _paint(item):
@@ -140,17 +153,14 @@ def draw_cairo(context, scene, width, height, highlight_ids=()):
             context.select_font_face("sans-serif")
             context.set_font_size(item["size"])
             context.move_to(*item["position"])
-            rgb = color(item["stroke"]).lstrip("#")
-            context.set_source_rgb(*(int(rgb[index:index + 2], 16) / 255 for index in (0, 2, 4)))
+            context.set_source_rgb(*_rgb_tuple(item["stroke"]))
             context.show_text(item["text"])
             continue
         if item["fill"] != "none":
-            rgb = color(item["fill"]).lstrip("#")
-            context.set_source_rgb(*(int(rgb[index:index + 2], 16) / 255 for index in (0, 2, 4)))
+            context.set_source_rgb(*_rgb_tuple(item["fill"]))
             context.fill_preserve()
         if item["stroke"] != "none":
-            rgb = color(item["stroke"]).lstrip("#")
-            context.set_source_rgb(*(int(rgb[index:index + 2], 16) / 255 for index in (0, 2, 4)))
+            context.set_source_rgb(*_rgb_tuple(item["stroke"]))
             context.set_line_width(item["width"])
             context.stroke()
         else:
